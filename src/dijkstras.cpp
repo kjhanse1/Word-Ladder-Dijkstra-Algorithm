@@ -23,13 +23,15 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
 
             int newDistance = distances[sourceVertex] + edge.weight; // calculate the new distance from the source
 
-            if (newDistance < distances[sourceVertex]) { // if the new distance is less than the previous distance
+            if (newDistance < distances[destinationVertex]) { // if the new distance is less than the previous distance
                 distances[destinationVertex] = newDistance; // update the distance
                 previous[destinationVertex] = sourceVertex; // update the previous vertex
                 minHeap.push({destinationVertex, distances[destinationVertex]}); // add the destination vertex to be visited
             }
         }
     }
+
+    return distances;
 }
 
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination) {
