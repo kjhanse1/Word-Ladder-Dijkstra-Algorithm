@@ -1,7 +1,35 @@
 #include "dijkstras.h"
 
 vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& previous) {
+    vector<int> distances(G.numVertices, INF); // creates vector of length numVertices with every entry initialized to INF
+    vector<bool> visited(G.numVertices, false); // creates vector of length numVertices with every entry initialized to false
+    priority_queue<pair<int, int>> minHeap; // each pair element is <Vertex, weight>
+    
+    distances[source] = 0; // distance to the source is 0
+    previous[source] = UNDEFINED; // source has no previous vertex
+    minHeap.push({source, 0}); // add the source to the queue to be visited first
 
+    while (!minHeap.empty()) {
+        int sourceVertex = minHeap.top().first; // extract the next vertex to visit
+
+        if (visited[sourceVertex]) {continue;} // if we have already visited this source vertex, abort
+
+        visited[sourceVertex] = true; // set the visited flag
+
+        for (const Edge& edge: G[sourceVertex]) { // loop through each edge connected to sourceVertex
+            int destinationVertex = edge.dst; // extract the destination vertex of the current edge
+            
+            if (visited[destinationVertex]) {continue;} // if we have already visited this destination vertex, abort
+
+            int newDistance = distances[sourceVertex] + edge.weight; // calculate the new distance from the source
+
+            if (newDistance < distances[sourceVertex]) { // if the new distance is less than the previous distance
+                distances[destinationVertex] = newDistance; // update the distance
+                previous[destinationVertex] = sourceVertex; // update the previous vertex
+                minHeap.push({destinationVertex, distances[destinationVertex]}); // add the destination vertex to be visited
+            }
+        }
+    }
 }
 
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination) {

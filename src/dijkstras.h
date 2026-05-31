@@ -8,25 +8,25 @@
 using namespace std;
 
 constexpr int INF = numeric_limits<int>::max();
+constexpr int UNDEFINED = -1;
 
 struct Edge {
-    int src=0;
-    int dst=0;
-    int weight=0;
+    int src = 0;
+    int dst = 0;
+    int weight = 0;
     Edge(int s = 0, int d = 0, int w = 0) : src(s), dst(d), weight(w) {}
-    friend istream& operator>>(istream& in, Edge& e)
-    {
+
+    friend istream& operator>>(istream& in, Edge& e) {
         return in >> e.src >> e.dst >> e.weight;
     }
 
-    friend ostream& operator<<(ostream& out, const Edge& e)
-    {
+    friend ostream& operator<<(ostream& out, const Edge& e) {
         return out << "(" << e.src << "," << e.dst << "," << e.weight << ")";
     }
 };
 
 struct Graph : public vector<vector<Edge>> {
-    int numVertices=0;
+    int numVertices = 0;
 };
 
 inline istream& operator>>(istream& in, Graph& G) {
