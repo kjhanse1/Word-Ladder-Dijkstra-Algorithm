@@ -11,6 +11,7 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
 
     while (!minHeap.empty()) {
         int sourceVertex = minHeap.top().first; // extract the next vertex to visit
+        minHeap.pop(); // remove the vertex from the min heap
 
         if (visited[sourceVertex]) {continue;} // if we have already visited this source vertex, abort
 
@@ -32,6 +33,8 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
     }
 
     return distances;
+
+    // Source: https://sites.google.com/view/ics-46-data-structures/homework-9
 }
 
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination) {

@@ -51,6 +51,8 @@ vector<string> generate_word_ladder(const string& begin_word, const string& end_
     }
 
     return {};
+
+    // Source: https://sites.google.com/view/ics-46-data-structures/homework-9
 }
 
 void load_words(set<string>& word_list, const string& file_name) {
@@ -58,7 +60,11 @@ void load_words(set<string>& word_list, const string& file_name) {
 
     string word;
 
-    while (in >> word) {word_list.insert(word);}
+    while (in >> word) {
+        transform(word.begin(), word.end(), word.begin(), [](unsigned char c) {return tolower(c);}); // convert each word to lowercase
+        
+        word_list.insert(word);
+    }
 }
 
 void print_word_ladder(const vector<string>& ladder) {
@@ -79,4 +85,6 @@ void verify_word_ladder() {
     my_assert(generate_word_ladder("work", "play", word_list).size() == 6);
     my_assert(generate_word_ladder("sleep", "awake", word_list).size() == 8);
     my_assert(generate_word_ladder("car", "cheat", word_list).size() == 4);
+
+    // Source: https://sites.google.com/view/ics-46-data-structures/homework-9
 }
