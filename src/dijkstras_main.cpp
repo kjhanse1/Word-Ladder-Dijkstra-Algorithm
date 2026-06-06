@@ -8,8 +8,6 @@ int main() {
 
         Graph G;
         file_to_graph(fileName, G);
-
-        cout << "after file to graph" << endl;
         
         vector<int> previous(G.numVertices, UNDEFINED);
         vector<int> distances = dijkstra_shortest_path(G, 0, previous);
