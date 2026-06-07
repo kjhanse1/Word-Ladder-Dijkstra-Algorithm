@@ -3,7 +3,7 @@
 vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& previous) {
     vector<int> distances(G.numVertices, INF); // creates vector of length numVertices with every entry initialized to INF
     vector<bool> visited(G.numVertices, false); // creates vector of length numVertices with every entry initialized to false
-    priority_queue<pair<int, int>> minHeap; // each pair element is <Vertex, weight>
+    priority_queue<pair<int, int>> minHeap; // each pair element is <weight, Vertex>
     
     distances[source] = 0; // distance to the source is 0
     previous[source] = UNDEFINED; // source has no previous vertex
@@ -27,7 +27,7 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
             if (newDistance < distances[destinationVertex]) { // if the new distance is less than the previous distance
                 distances[destinationVertex] = newDistance; // update the distance
                 previous[destinationVertex] = sourceVertex; // update the previous vertex
-                minHeap.push({distances[destinationVertex], destinationVertex}); // add the destination vertex to be visited
+                minHeap.push({-distances[destinationVertex], destinationVertex}); // add the destination vertex to be visited, using the negative of distance to sort
             }
         }
     }
@@ -39,9 +39,12 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
 
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination) {
     vector<int> path;
-        
-    for (int currentVertex = destination; currentVertex != UNDEFINED; currentVertex = previous[currentVertex]) { // loop through the previous vertices from destination
+    
+    int currentVertex = destination;
+    
+    while (currentVertex >= 0 && currentVertex < previous.size() && currentVertex != UNDEFINED) { // loop through the previous vertices from destination
         path.insert(path.begin(), currentVertex); // insert the current vertex at the front
+        currentVertex = previous[currentVertex];
     }
 
     return path;

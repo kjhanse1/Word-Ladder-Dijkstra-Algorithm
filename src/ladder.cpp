@@ -48,15 +48,21 @@ bool is_adjacent(const string& word1, const string& word2) {
             j++;
         }
     }
+
+    if (i < length1) {differences += (length1 - i);};
+    if (j < length2) {differences += (length2 - j);};
     
-    return differences + (length1 - i) + (length2 - j) == 1; // calculate the amount of differences
+    return differences == 1; // calculate the amount of differences
 }
 
 vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list) {
-    map<string, bool> visitedWords; // create vector of flags for visited words
+    if (word_list.find(end_word) == word_list.end()) {return {};} // check if the end word is the end of word_list
+    if (begin_word == end_word) {return {begin_word};} // check if a ladder can be created
+    
+    unordered_set<string> visitedWords; // create unordered set of flags for visited words
     queue<vector<string>> ladderQueue; // first word in -> first word to explore
     
-    visitedWords[begin_word] = true; // visit the initial word
+    visitedWords.insert(begin_word); // visit the initial word
     ladderQueue.push({begin_word}); // add the initial word to the queue
 
     while (!ladderQueue.empty()) {
@@ -65,8 +71,8 @@ vector<string> generate_word_ladder(const string& begin_word, const string& end_
         ladderQueue.pop();
 
         for (const string& word: word_list) { // loop through each word that is adjacent to currentLadder
-            if (!visitedWords[word] && is_adjacent(currentWord, word)) { // check if we have visited this word already
-                visitedWords[word] = true; // set the flag
+            if (visitedWords.find(word) == visitedWords.end() && is_adjacent(currentWord, word)) { // check if we have visited this word already
+                visitedWords.insert(word); // set the flag
 
                 vector<string> newLadder = currentLadder;
                 newLadder.push_back(word);
@@ -96,10 +102,12 @@ void load_words(set<string>& word_list, const string& file_name) {
 }
 
 void print_word_ladder(const vector<string>& ladder) {
-    for (const string& word: ladder) {
-        cout << word << " ";
-    }
+    if (ladder.empty()) {cout << "No word ladder found." << endl;}
 
+    cout << "Word ladder found: ";
+    
+    for (const string& word : ladder) {cout << word << " ";}
+    
     cout << endl;
 }
 
