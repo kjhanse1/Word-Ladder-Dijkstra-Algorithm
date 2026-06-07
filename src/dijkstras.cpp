@@ -7,10 +7,10 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
     
     distances[source] = 0; // distance to the source is 0
     previous[source] = UNDEFINED; // source has no previous vertex
-    minHeap.push({source, 0}); // add the source to the queue to be visited first
+    minHeap.push({0, source}); // add the source to the queue to be visited first
 
     while (!minHeap.empty()) {
-        int sourceVertex = minHeap.top().first; // extract the next vertex to visit
+        int sourceVertex = minHeap.top().second; // extract the next vertex to visit
         minHeap.pop(); // remove the vertex from the min heap
 
         if (visited[sourceVertex]) {continue;} // if we have already visited this source vertex, abort
@@ -27,7 +27,7 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
             if (newDistance < distances[destinationVertex]) { // if the new distance is less than the previous distance
                 distances[destinationVertex] = newDistance; // update the distance
                 previous[destinationVertex] = sourceVertex; // update the previous vertex
-                minHeap.push({destinationVertex, distances[destinationVertex]}); // add the destination vertex to be visited
+                minHeap.push({distances[destinationVertex], destinationVertex}); // add the destination vertex to be visited
             }
         }
     }
@@ -48,7 +48,7 @@ vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector
 }
 
 void print_path(const vector<int>& v, int total) {
-    for (int i = 0; i < total; ++i) {
-        cout << v[i] << " ";
-    }
+    for (int i = 0; i < v.size(); ++i) {cout << v[i] << " ";}
+    
+    cout << "\nTotal cost is " << total << endl;
 }

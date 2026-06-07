@@ -14,10 +14,8 @@ int main() {
 
         for (int i = 0; i < G.numVertices; ++i) {
             vector<int> path = extract_shortest_path(distances, previous, i);
-            
-            for (int vertex: path) {cout << vertex << " ";}
-            
-            cout << "\nTotal cost is " << distances[i] << "\n";
+
+            print_path(path, distances[i]);
         }
     }
 
