@@ -4,7 +4,7 @@ void error(string word1, string word2, string msg) {
     cout << word1 << word2 << msg << endl;
 }
 
-bool edit_distance_within(const std::string& str1, const std::string& str2, int d) {
+int levenshtein_distance(const std::string& str1, const std::string& str2) {
     if (str1.length() == 0) {return str2.length();}
     if (str2.length() == 0) {return str1.length();}
 
@@ -13,15 +13,43 @@ bool edit_distance_within(const std::string& str1, const std::string& str2, int 
     string tail1 = str1.substr(1, str1.length() - 1); // remove the first letter from str1
     string tail2 = str2.substr(1, str2.length() - 1); // remove the first letter from str2
 
-    if (head1 == head2) {return edit_distance_within(tail1, tail2, d);}
+    if (head1 == head2) {return levenshtein_distance(tail1, tail2);}
 
-    return 1 + min({edit_distance_within(tail1, str2, d), edit_distance_within(str1, tail2, d), edit_distance_within(tail1, tail2, d)}) <= d;
+    return 1 + min({levenshtein_distance(tail1, str2), levenshtein_distance(str1, tail2), levenshtein_distance(tail1, tail2)});
 
     // Source: https://en.wikipedia.org/wiki/Levenshtein_distance
 }
 
+bool edit_distance_within(const std::string& str1, const std::string& str2, int d) {
+    return levenshtein_distance(str1, str2) <= d;
+}
+
 bool is_adjacent(const string& word1, const string& word2) {
-    return edit_distance_within(word1, word2, 1);
+    if (word1 == word2) {return true;} // if the words are identical, they are adjacent
+    
+    int length1 = word1.length();
+    int length2 = word2.length();
+    
+    if (abs(length1 - length2) > 1) {return false;} // if the lengths differ by more than one unit, they are not adjacent
+
+    int i = 0;
+    int j = 0;
+    int differences = 0;
+    
+    while (i < length1 && j < length2) {
+        if (word1[i] != word2[j]) {
+            ++differences;
+            
+            if (differences > 1) {return false;} // if we have more than one difference, they are not adjacent
+            if (length1 >= length2) {i++;}
+            if (length1 <= length2) {j++;}
+        } else {
+            i++;
+            j++;
+        }
+    }
+    
+    return differences + (length1 - i) + (length2 - j) == 1; // calculate the amount of differences
 }
 
 vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list) {
@@ -74,17 +102,17 @@ void print_word_ladder(const vector<string>& ladder) {
 }
 
 void verify_word_ladder() {
-    // #define my_assert(e) {cout << #e << ((e) ? " passed": " failed") << endl;}
+    #define my_assert(e) {cout << #e << ((e) ? " passed": " failed") << endl;}
 
-    // set<string> word_list;
-    // load_words(word_list, "src/words.txt");
+    set<string> word_list;
+    load_words(word_list, "src/words.txt");
 
-    // my_assert(generate_word_ladder("cat", "dog", word_list).size() == 4);
-    // my_assert(generate_word_ladder("marty", "curls", word_list).size() == 6);
-    // my_assert(generate_word_ladder("code", "data", word_list).size() == 6);
-    // my_assert(generate_word_ladder("work", "play", word_list).size() == 6);
-    // my_assert(generate_word_ladder("sleep", "awake", word_list).size() == 8);
-    // my_assert(generate_word_ladder("car", "cheat", word_list).size() == 4);
+    my_assert(generate_word_ladder("cat", "dog", word_list).size() == 4);
+    my_assert(generate_word_ladder("marty", "curls", word_list).size() == 6);
+    my_assert(generate_word_ladder("code", "data", word_list).size() == 6);
+    my_assert(generate_word_ladder("work", "play", word_list).size() == 6);
+    my_assert(generate_word_ladder("sleep", "awake", word_list).size() == 8);
+    my_assert(generate_word_ladder("car", "cheat", word_list).size() == 4);
 
     // Source: https://sites.google.com/view/ics-46-data-structures/homework-9
 }
