@@ -57,7 +57,7 @@ bool is_adjacent(const string& word1, const string& word2) {
 
 vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list) {
     if (word_list.find(end_word) == word_list.end()) {return {};} // check if the end word is the end of word_list
-    if (begin_word == end_word) {return {begin_word};} // check if a ladder can be created
+    if (begin_word == end_word) {return {};} // check if a ladder can be created
     
     unordered_set<string> visitedWords; // create unordered set of flags for visited words
     queue<vector<string>> ladderQueue; // first word in -> first word to explore
@@ -102,7 +102,10 @@ void load_words(set<string>& word_list, const string& file_name) {
 }
 
 void print_word_ladder(const vector<string>& ladder) {
-    if (ladder.empty()) {cout << "No word ladder found." << endl;}
+    if (ladder.empty()) {
+        cout << "No word ladder found." << endl;
+        return;
+    }
 
     cout << "Word ladder found: ";
     
